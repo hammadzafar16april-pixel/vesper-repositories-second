@@ -1,0 +1,20 @@
+backend:
+  name: github
+  repo: hammadzafar16april-pixel/vesper-gamerzz-second
+  branch: main
+
+media_folder: "images"
+public_folder: "/images"
+
+collections:
+  - name: "content"
+    label: "Website Content"
+    files:
+      - name: "homepage"
+        label: "Homepage"
+        file: "content/site.json"
+        format: "json"
+        fields:
+          - { label: "Website Name", name: "site_name", widget: "string" }
+          - { label: "Tagline", name: "tagline", widget: "string" }
+          - { label: "About", name: "about", widget: "text" }
