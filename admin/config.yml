@@ -1,20 +1,104 @@
+
 backend:
   name: github
   repo: hammadzafar16april-pixel/vesper-repositories-second
   branch: main
 
-media_folder: "images"
-public_folder: "/images"
+media_folder: "images/uploads"
+public_folder: "/images/uploads"
+
+publish_mode: simple
 
 collections:
-  - name: "content"
-    label: "Website Content"
+  - name: "site"
+    label: "VesPer Gamerzz"
     files:
       - name: "homepage"
         label: "Homepage"
         file: "content/site.json"
         format: "json"
         fields:
-          - { label: "Website Name", name: "site_name", widget: "string" }
-          - { label: "Tagline", name: "tagline", widget: "string" }
-          - { label: "About", name: "about", widget: "text" }
+          - label: "Website Name"
+            name: "brand"
+            widget: "string"
+
+          - label: "Hero Heading"
+            name: "heroTitle"
+            widget: "string"
+
+          - label: "Hero Tagline"
+            name: "heroTagline"
+            widget: "string"
+
+          - label: "About Heading"
+            name: "aboutTitle"
+            widget: "string"
+
+          - label: "About Paragraph 1"
+            name: "aboutText1"
+            widget: "text"
+
+          - label: "About Paragraph 2"
+            name: "aboutText2"
+            widget: "text"
+
+          - label: "About Creed"
+            name: "creed"
+            widget: "string"
+
+          - label: "BGMI Heading"
+            name: "bgmiTitle"
+            widget: "string"
+
+          - label: "BGMI Description"
+            name: "bgmiDescription"
+            widget: "text"
+
+          - label: "BGMI YouTube URL"
+            name: "bgmiYoutube"
+            widget: "string"
+
+          - label: "BGMI Live URL"
+            name: "bgmiLive"
+            widget: "string"
+
+          - label: "BGMI Shorts URL"
+            name: "bgmiShorts"
+            widget: "string"
+
+          - label: "BGMI Discord URL"
+            name: "bgmiDiscord"
+            widget: "string"
+
+          - label: "Games"
+            name: "games"
+            widget: "list"
+            fields:
+              - { label: "Game Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Link", name: "url", widget: "string" }
+
+          - label: "Social Platforms"
+            name: "platforms"
+            widget: "list"
+            fields:
+              - { label: "Platform Name", name: "name", widget: "string" }
+              - { label: "Description", name: "description", widget: "text" }
+              - { label: "Link", name: "url", widget: "string" }
+              - { label: "Button Text", name: "buttonText", widget: "string" }
+
+          - label: "Business Heading"
+            name: "businessTitle"
+            widget: "string"
+
+          - label: "Business Description"
+            name: "businessDescription"
+            widget: "text"
+
+          - label: "Business Email"
+            name: "businessEmail"
+            widget: "string"
+
+          - label: "Footer Text"
+            name: "footerText"
+            widget: "string"
