@@ -1,6 +1,6 @@
 backend:
   name: github
-  repo: hammadzafar16april-pixel/vesper-gamerzz-second
+  repo: hammadzafar16april-pixel/vesper-repositories-second
   branch: main
 
 media_folder: "images"
