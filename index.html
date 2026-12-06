@@ -133,37 +133,224 @@ footer{padding:40px clamp(18px,5vw,56px);color:var(--mute);border-top:1px solid 
 
 <footer>© <span id="yr"></span> VesPer Gamerzz. All rights reserved.</footer>
 
+
+  
 <script>
-(function(){
-  var t=document.getElementById('title'),txt='VesPer Gamerzz';
-  var w=null;
-  txt.split('').forEach(function(c,i){
-    if(c===' '){t.appendChild(document.createTextNode(' '));w=null;return}
-    if(!w){w=document.createElement('span');w.className='w';t.appendChild(w)}
-    var s=document.createElement('span');
-    s.textContent=c;
-    if(i>=7)s.classList.add('z');
-    s.style.animationDelay=(i*0.07+.1)+'s';
-    w.appendChild(s);
+(function () {
+  const $ = (selector) => document.querySelector(selector);
+
+  function setText(selector, value) {
+    const el = $(selector);
+    if (el && typeof value === "string") el.textContent = value;
+  }
+
+  function setLink(el, url) {
+    if (!el || typeof url !== "string") return;
+    el.href = url;
+    el.target = "_blank";
+    el.rel = "noopener noreferrer";
+  }
+
+  function makeCard(item, smallText) {
+    const a = document.createElement("a");
+    a.className = "card rv";
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+
+    const h3 = document.createElement("h3");
+    h3.textContent = item.name || "";
+
+    const p = document.createElement("p");
+    p.textContent = item.description || "";
+
+    const small = document.createElement("small");
+    small.textContent = smallText;
+
+    a.append(h3, p, small);
+    setLink(a, item.url || "#");
+    return a;
+  }
+
+  function animateTitle(text) {
+    const title = $("#title");
+    title.replaceChildren();
+    title.setAttribute("aria-label", text);
+
+    let word = null;
+
+    text.split("").forEach((char, i) => {
+      if (char === " ") {
+        title.appendChild(document.createTextNode(" "));
+        word = null;
+        return;
+      }
+
+      if (!word) {
+        word = document.createElement("span");
+        word.className = "w";
+        title.appendChild(word);
+      }
+
+      const span = document.createElement("span");
+      span.textContent = char;
+
+      if (i >= 7) span.classList.add("z");
+
+      span.style.animationDelay = (i * 0.07 + 0.1) + "s";
+      word.appendChild(span);
+    });
+  }
+
+  function setupAnimations() {
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("in");
+          io.unobserve(entry.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll(".rv:not(.in)").forEach((el, i) => {
+      el.style.transitionDelay = (i % 4) * 70 + "ms";
+      io.observe(el);
+    });
+  }
+
+  function updateWebsite(data) {
+    if (!data || typeof data !== "object") return;
+
+    const brand = data.brand || "VesPer Gamerzz";
+
+    document.title = brand;
+    setText("nav b", brand);
+    animateTitle(data.heroTitle || brand);
+
+    setText(".tag", data.heroTagline);
+    setText("#about > h2", data.aboutTitle);
+
+    const about = $("#about .about");
+    if (about) {
+      const paragraphs = about.querySelectorAll("p");
+      if (paragraphs[0]) paragraphs[0].textContent = data.aboutText1 || "";
+      if (paragraphs[1]) paragraphs[1].textContent = data.aboutText2 || "";
+    }
+
+    setText("#about .creed", data.creed);
+    setText("#bgmi > h2", data.bgmiTitle);
+    setText("#bgmi > .lead", data.bgmiDescription);
+
+    const bgmiCard = $("#bgmi .split > .card");
+    if (bgmiCard) {
+      const h = bgmiCard.querySelector("h3");
+      const p = bgmiCard.querySelector("p");
+      const small = bgmiCard.querySelector("small");
+
+      if (h) h.textContent = "BGMI on YouTube";
+      if (p) p.textContent = "Full matches, montages and BGMI gameplay.";
+      if (small) small.textContent = "Watch BGMI videos";
+
+      setLink(bgmiCard, data.bgmiYoutube);
+    }
+
+    const bgmiLinks = [
+      { label: "BGMI live streams", note: "Live", url: data.bgmiLive },
+      { label: "BGMI Shorts and Reels", note: "Short clips", url: data.bgmiShorts },
+      { label: "BGMI squad and scrims Discord", note: "Community", url: data.bgmiDiscord }
+    ];
+
+    const bgmiList = $("#bgmi .list");
+    if (bgmiList) {
+      bgmiList.replaceChildren();
+
+      bgmiLinks.forEach((item) => {
+        const a = document.createElement("a");
+        a.append(document.createTextNode(item.label));
+
+        const span = document.createElement("span");
+        span.textContent = item.note;
+        a.appendChild(span);
+
+        setLink(a, item.url || "#");
+        bgmiList.appendChild(a);
+      });
+    }
+
+    const gamesGrid = $("#games .grid");
+    if (gamesGrid && Array.isArray(data.games)) {
+      gamesGrid.replaceChildren();
+      data.games.forEach((game) => {
+        gamesGrid.appendChild(makeCard(game, "Open playlist"));
+      });
+    }
+
+    const platformGrid = $("#platforms .grid");
+    if (platformGrid && Array.isArray(data.platforms)) {
+      platformGrid.replaceChildren();
+      data.platforms.forEach((platform) => {
+        platformGrid.appendChild(
+          makeCard(platform, platform.buttonText || "Explore")
+        );
+      });
+    }
+
+    setText("#business > h2", data.businessTitle);
+    setText("#business > .lead", data.businessDescription);
+
+    const email = $("#business .mail");
+    if (email && typeof data.businessEmail === "string") {
+      email.textContent = data.businessEmail;
+      email.href = "mailto:" + data.businessEmail;
+    }
+
+    const footer = $("footer");
+    if (footer) {
+      footer.replaceChildren();
+      footer.appendChild(document.createTextNode("© "));
+      const year = document.createElement("span");
+      year.textContent = new Date().getFullYear();
+      footer.appendChild(year);
+      footer.appendChild(
+        document.createTextNode(" " + (data.footerText || brand + ". All rights reserved."))
+      );
+    }
+
+    setupAnimations();
+  }
+
+  const bar = $("#bar");
+
+  addEventListener("scroll", function () {
+    const height = document.documentElement.scrollHeight - innerHeight;
+    bar.style.width = (height > 0 ? scrollY / height * 100 : 0) + "%";
+  }, { passive: true });
+
+  const hero = $("#hero");
+  const ret = $("#ret");
+
+  hero.addEventListener("pointermove", function (event) {
+    if (event.pointerType === "touch") return;
+
+    const rect = hero.getBoundingClientRect();
+    ret.style.opacity = 1;
+    ret.style.left = (event.clientX - rect.left) + "px";
+    ret.style.top = (event.clientY - rect.top) + "px";
   });
-  document.getElementById('yr').textContent=new Date().getFullYear();
-  var bar=document.getElementById('bar');
-  addEventListener('scroll',function(){
-    var h=document.documentElement.scrollHeight-innerHeight;
-    bar.style.width=(h>0?scrollY/h*100:0)+'%';
-  },{passive:true});
-  var io=new IntersectionObserver(function(es){
-    es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-  },{threshold:.15});
-  document.querySelectorAll('.rv').forEach(function(el,i){el.style.transitionDelay=(i%4)*70+'ms';io.observe(el)});
-  var hero=document.getElementById('hero'),ret=document.getElementById('ret');
-  hero.addEventListener('pointermove',function(e){
-    if(e.pointerType==='touch')return;
-    var r=hero.getBoundingClientRect();
-    ret.style.opacity=1;ret.style.left=(e.clientX-r.left)+'px';ret.style.top=(e.clientY-r.top)+'px';
+
+  hero.addEventListener("pointerleave", function () {
+    ret.style.opacity = 0;
   });
-  hero.addEventListener('pointerleave',function(){ret.style.opacity=0});
+
+  fetch("content/site.json")
+    .then((response) => {
+      if (!response.ok) throw new Error("Could not load website content");
+      return response.json();
+    })
+    .then(updateWebsite)
+    .catch((error) => {
+      console.error(error);
+      animateTitle("VesPer Gamerzz");
+      setupAnimations();
+    });
 })();
 </script>
-</body>
-</html>
