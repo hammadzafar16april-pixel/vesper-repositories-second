@@ -1,5 +1,80 @@
+
 {
-  "site_name": "VESPER GAMERZZ",
-  "tagline": "DOMINATE THE GAME",
-  "about": "Welcome to VesPer Gamerzz. Explore BGMI, gaming content and more."
+  "brand": "VesPer Gamerzz",
+  "heroTitle": "VesPer Gamerzz",
+  "heroTagline": "Built for the last circle. No excuses, only clutches.",
+  "aboutTitle": "I don't play to join the lobby. I play to finish it.",
+  "aboutText1": "Gaming is more than just a hobby. It's about skill, focus, strategy and pushing beyond limits.",
+  "aboutText2": "From intense BGMI battles to exploring different games, every match is another opportunity to prove yourself.",
+  "creed": "Hot drops. Cold nerves. Last one standing.",
+  "bgmiTitle": "Battlegrounds Mobile India",
+  "bgmiDescription": "Experience intense BGMI gameplay, clutch moments, live streams and unforgettable gaming highlights.",
+  "bgmiYoutube": "https://www.youtube.com/",
+  "bgmiLive": "https://www.youtube.com/",
+  "bgmiShorts": "https://www.instagram.com/",
+  "bgmiDiscord": "https://discord.com/",
+  "games": [
+    {
+      "name": "Free Fire",
+      "description": "Fast-paced survival battles and intense action.",
+      "url": "#"
+    },
+    {
+      "name": "Minecraft",
+      "description": "Creative builds, exploration and adventures.",
+      "url": "#"
+    },
+    {
+      "name": "GTA V",
+      "description": "Open-world adventures and crazy moments.",
+      "url": "#"
+    },
+    {
+      "name": "Other Games",
+      "description": "Discover more gaming content and challenges.",
+      "url": "#"
+    }
+  ],
+  "platforms": [
+    {
+      "name": "YouTube",
+      "description": "Gaming videos, highlights and live streams.",
+      "url": "https://www.youtube.com/",
+      "buttonText": "Watch Now"
+    },
+    {
+      "name": "Instagram",
+      "description": "Reels, updates and gaming moments.",
+      "url": "https://www.instagram.com/",
+      "buttonText": "Follow"
+    },
+    {
+      "name": "Discord",
+      "description": "Join the gaming community.",
+      "url": "https://discord.com/",
+      "buttonText": "Join Server"
+    },
+    {
+      "name": "Facebook Gaming",
+      "description": "Gaming updates and community content.",
+      "url": "https://www.facebook.com/",
+      "buttonText": "Explore"
+    },
+    {
+      "name": "Telegram",
+      "description": "Community announcements and updates.",
+      "url": "https://telegram.org/",
+      "buttonText": "Join"
+    },
+    {
+      "name": "X (Twitter)",
+      "description": "Gaming news and quick updates.",
+      "url": "https://x.com/",
+      "buttonText": "Follow"
+    }
+  ],
+  "businessTitle": "Work With VesPer",
+  "businessDescription": "Interested in sponsorships, brand partnerships or collaborations? Get in touch.",
+  "businessEmail": "business@example.com",
+  "footerText": "VesPer Gamerzz. All rights reserved."
 }
